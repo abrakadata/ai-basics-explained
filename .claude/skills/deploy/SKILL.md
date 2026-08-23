@@ -15,7 +15,7 @@ The user has explicitly chosen to verify in production by eye. Do **not** run a 
 2. **Commit** — stage every tracked and untracked change **except** `public/` and `.firebase/` (both git-ignored) and anything else already ignored. Commit message:
    - If `$ARGUMENTS` is non-empty, use it verbatim as the subject line.
    - Otherwise write one conventional-prefix subject (`feat:` / `fix:` / `style:` / `refactor:` / `copy:` / `docs:` / `chore:`) that summarises the diff in ≤ 72 chars.
-   - Always end the message with `Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>`.
+   - Do **not** add a `Co-Authored-By` or any other AI-attribution trailer — plain message only.
 3. **Push** — `git push -u origin HEAD`. Push whatever branch is checked out; never switch branches or merge into `main` on the user's behalf.
 4. **Deploy** — `scripts/deploy.sh` (no arguments). It runs `scripts/check.sh` first and aborts on any failure; if it aborts, report the failing check verbatim and stop — do not try to fix content as part of `/deploy`.
 5. **Report** — one short message: commit hash + subject, branch pushed, and the line `Live: https://ai-basics-explained.web.app`. If the branch is not `main`, add one sentence noting that `main` does not yet contain the commit.
