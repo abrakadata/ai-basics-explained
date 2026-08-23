@@ -1,0 +1,136 @@
+# SPEC — AI Systems Guide (Agents, Harnesses & Swarms)
+
+**Status:** Living document · **Owner:** wilding@abrakadata.com · **Repo:** https://github.com/abrakadata/ai-agent-basics
+
+## 1. Purpose
+
+A single-page, zero-dependency reference guide that explains three layers of modern autonomous-AI infrastructure to a technically literate but non-specialist reader:
+
+1. **AI Agents** — what an agent is, the agent formula, anatomy, and the observe → plan → act loop.
+2. **AI Harnesses** — the production runtime (memory, tool execution, guardrails, orchestration loops, frameworks), the evaluation harness (trace replays, deterministic verifiers, CI/CD gating, eval tools), and the meta-harness paradigm.
+3. **Agent Swarms** — multi-agent architecture patterns, orchestration models, use cases, frameworks, and challenges.
+
+Plus a **Summary & Comparison** section and an **Appendix** of eight annotated architecture diagrams (A–H).
+
+The guide is educational content, not a product. Success = a reader can open one file in a browser, navigate it comfortably, and leave with an accurate mental model of the vocabulary.
+
+## 2. Non-negotiable constraints
+
+| Constraint | Rationale |
+|---|---|
+| **One self-contained HTML file** (`ai-concepts.html`) — all CSS and JS inline, no external requests | Works offline, from `file://`, on GitHub Pages, and when emailed. |
+| **No build step, no package manager, no frameworks, no third-party libraries** | Anyone can edit with a text editor; nothing to install. |
+| **No tracking, analytics, or remote fonts** | Privacy + the "no external requests" rule. System font stack only. |
+| **Dark theme only** (no light-mode variant at present) | Design language is committed; see §5. |
+| **Content is prose-first** — diagrams and cards support the text, never replace it | Hover cards *complement* body text; they must not repeat it (see commit `ad21a5e`). |
+
+## 3. Document structure
+
+`ai-concepts.html` (~2,100 lines) is laid out as:
+
+```
+<head>
+  <style>            one block, ~600 lines, organised by banner comments:
+                     Variables · Reset · Scrollbar · LEFT NAV · MAIN CONTENT ·
+                     Responsive · Swarm node diagram · Appendix diagram system ·
+                     Hover cards (.term, #term-card)
+<body>
+  <nav id="nav">     fixed left sidebar, 290px, collapsible groups
+  <main id="main">   hero + 5 numbered sections + appendix
+  <script>           nav toggle / smooth scroll / IntersectionObserver active-link
+  <div id="term-card" role="tooltip">
+  <script>           IIFE: DEFS object (22 terms) + show/hide/position logic
+```
+
+### 3.1 Sections and anchors
+
+Every navigable target is an empty `<span class="anchor" id="…">` placed immediately before its heading. Anchor ids are the contract between nav, content, and the `sections[]` array in the first script. All three must stay in sync.
+
+| # | Section | Anchors |
+|---|---|---|
+| — | Hero / Introduction | `intro` |
+| 1 | What is an AI Agent? | `agent-what`, `agent-formula`, `agent-anatomy`, `agent-loop` |
+| 2 | The AI Harness | `harness-overview`; runtime: `rt-memory`, `rt-tools`, `rt-guardrails`, `rt-loops`, `rt-frameworks`; eval: `ev-overview`, `ev-traces`, `ev-verifiers`, `ev-cicd`, `ev-tools`; `meta-harness` |
+| 3 | Agent Swarms | `sw-what`, `sw-arch`, `sw-orchestration`, `sw-usecases`, `sw-frameworks`, `sw-challenges` |
+| 4 | Summary & Comparison | `summary` |
+| 5 | Architecture Examples (Appendix) | `appendix`, `app-single`, `app-hierarchical`, `app-sequential`, `app-parallel`, `app-refinement`, `app-eval`, `app-meta`, `app-blackboard` |
+
+### 3.2 Navigation
+
+- Three nesting levels: `.nav-l0` (group), `.nav-l1`, `.nav-l2`.
+- Collapsible groups use `toggle(id)`; each group has a children container `#g-<name>` and a caret `#g-<name>-c`. All groups default to `open`.
+- Links call `navClick(event, id)` → `scrollIntoView({behavior:'smooth'})`.
+- An `IntersectionObserver` (rootMargin `-8% 0px -82% 0px`) marks the link whose anchor is near the top of the viewport as `.active`. Appendix anchors are intentionally **not** in `sections[]`.
+- Nav scrolls on hover with an auto-hiding scrollbar (commit `ec997df`).
+
+### 3.3 Content component vocabulary
+
+Reusable classes used in `<main>` (keep using these rather than inventing new ones):
+
+| Family | Classes | Use |
+|---|---|---|
+| Layout | `.section`, `.subsection`, `.grid2/.grid3/.grid4`, `.divider`, `.table-wrap` | Page rhythm and grids |
+| Typography | `.hero-title`, `.lead`, `.sec-num`, `.stag` (+`-blue`), `.anchor` | Headings & eyebrow tags |
+| Cards | `.card`, `.callout` + `.callout-icon`, `.ico`, `.dbox`, `.hbox`, `.layer*`, `.cmp-item`, `.bl-{accent,green,amber,rose,cyan}` (left-border colour) | Boxed content |
+| Badges | `.pill` + `.pill-{blue,green,amber,cyan,violet}`, `.nbadge` + `.nb-*` | Inline labels |
+| Diagrams | `.diag`, `.flow-arrow`, `svg.swarm-svg`, appendix system `.ad`, `.ad-node`, `.ad-node-lg`, `.ad-ttl`, `.ad-desc`, `.ad-lbl`, `.ad-sm-title`, `.ad-sm-desc`, `.ad-va`, `.ad-ha`, `.ad-g2`, `.ad-center`, `.ad-cap` | Pure HTML/CSS box-and-arrow diagrams (one inline SVG) |
+| Glossary | `.term[data-def]`, `#term-card`, `.tc-title`, `.tc-examples`, `.fterm`, `.flist` | Hover definitions & formula lists |
+
+## 4. Feature: hover definition cards
+
+Full design rationale lives in `docs/PLAN-hover-cards.md`. Summary of the **current** behaviour (which supersedes the plan where they differ):
+
+- Exactly **22 terms** are marked, each on its **first prose occurrence only**, in document order:
+  `ai-agent, agent-loop, tool, llm, harness, context-window, production-runtime, memory, sandboxing, guardrails, ralph-loop, evaluation-harness, trace, cicd, meta-harness, agent-swarm, orchestrator, blackboard, sequential-pipeline, parallel-fanout, iterative-refinement, prompt-injection`
+- Markup: `<span class="term" data-def="KEY">…</span>`. Never inside nav, diagram labels, table headers, or pills.
+- Definitions: `DEFS[KEY] = { title, body (HTML, 1–2 <p>), examples? (HTML, optional) }` in the second `<script>`. Every `data-def` must have a `DEFS` entry and vice versa.
+- Card: one shared `#term-card`, filled on `mouseenter`/`focus`, hidden after a 120 ms delay on `mouseleave`/`blur`. **Positioned centred in the viewport** (`top:50%; left:50%; translate(-50%,-50%)`) — the plan's above/below flip logic was replaced in commit `1849a91`.
+- Text colour is uniform throughout the card (no dimmed examples block — commit `9b42d1f`).
+- Writing rule: the card must add something the surrounding paragraph does **not** say (mechanism, failure mode, analogy, concrete products). Do not restate the sentence the term sits in.
+- Known gap: no tap-to-show on touch devices (deferred in the plan; still open).
+
+## 5. Visual design
+
+CSS custom properties define the palette; use them, never hard-coded hex in new rules:
+
+```
+--bg #0d0f18 · --bg2 #131623 · --bg3 #1a1d2e · --border #252840
+--accent #6366f1 · --accent2 #818cf8 · --green #10b981 · --amber #f59e0b
+--rose #f43f5e · --cyan #06b6d4 · --violet #a78bfa
+--text #e2e8f0 · --muted #94a3b8 · --dim #4b5568 · --nav-w 290px · --radius 10px
+```
+
+Colour semantics: **blue/accent = Agents**, **green = Harness/runtime**, **cyan = Meta-harness**, **amber = Swarms/emerging**, **violet = Appendix**, **rose = warnings/risks**.
+
+Responsive breakpoints: `≤960px` nav narrows to 210px and grids collapse to 1–2 columns; `≤640px` nav is hidden entirely and content goes full-width. There is currently no mobile nav toggle (open issue).
+
+## 6. Quality bar / acceptance checks
+
+Run `scripts/check.sh` before committing. It verifies, without a browser:
+
+1. Every nav `href="#id"` has a matching `id="…"` anchor in `<main>`.
+2. Every id in the `sections[]` array exists in the document.
+3. The set of `data-def` keys equals the set of `DEFS` keys (22 each), and no `data-def` key appears more than once.
+4. No `http(s)://` `src`/`href` references (self-containment).
+5. `<style>` and `<script>` tags are balanced.
+
+Manual checks after UI changes: hover every underlined term; collapse/expand every nav group; scroll to confirm active-link tracking; resize to 960px and 640px.
+
+## 7. Deployment
+
+- Pushed to `main` on GitHub; served by GitHub Pages from the repo root.
+- `ai-concepts.html` sits at the repo root alongside this spec; there is no `index.html`, so the Pages URL includes the filename. Renaming it would break existing links.
+
+## 8. Roadmap (not committed)
+
+- Mobile: hamburger toggle for `#nav` at ≤640px; tap-to-show for `.term` cards.
+- Optional light theme via `prefers-color-scheme`, reusing the custom-property layer.
+- Extract `DEFS` to a JSON block (`<script type="application/json">`) to make glossary edits less error-prone while staying single-file.
+- Print stylesheet (hide nav, expand all cards).
+- Keep product/model examples in the glossary current (some cite 2025-era models).
+
+## 9. Out of scope
+
+- Any backend, CMS, auth, or analytics.
+- Splitting into multiple HTML files or adopting a static-site generator.
+- Interactive playgrounds / live LLM calls.

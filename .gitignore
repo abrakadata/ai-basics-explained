@@ -1,0 +1,11 @@
+*:Zone.Identifier
+*.log
+.DS_Store
+Thumbs.db
+
+# unrelated side projects living in the same directory (not part of this repo)
+Broward Housing Prices/
+Compound interest demo/
+Movie Buddy/
+StellaMemoryGame/
+ai-concepts - Copy.html
