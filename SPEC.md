@@ -1,6 +1,6 @@
 # SPEC — AI Systems Guide (Agents, Harnesses & Swarms)
 
-**Status:** Living document · **Owner:** wilding@abrakadata.com · **Repo:** https://github.com/abrakadata/ai-agent-basics
+**Status:** Living document · **Owner:** wilding@abrakadata.com · **Repo:** https://github.com/abrakadata/ai-basics-explained
 
 ## 1. Purpose
 
@@ -119,7 +119,7 @@ Manual checks after UI changes: hover every underlined term; collapse/expand eve
 ## 7. Deployment
 
 - **Primary: Firebase Hosting** — project `ai-basics-explained`, live at https://ai-basics-explained.web.app. `scripts/deploy.sh` runs the checks, copies `ai-concepts.html` into `public/` as both `index.html` and `ai-concepts.html` (so `/` and `/ai-concepts` both work), then runs `firebase deploy --only hosting`. `scripts/deploy.sh preview` publishes a 7-day preview channel instead. `public/` is generated and git-ignored; `firebase.json` / `.firebaserc` are committed.
-- Source of truth is `main` on GitHub (https://github.com/abrakadata/ai-agent-basics). `ai-concepts.html` stays at the repo root under that name.
+- Source of truth is `main` on GitHub (https://github.com/abrakadata/ai-basics-explained). `ai-concepts.html` stays at the repo root under that name.
 
 ## 8. Roadmap (not committed)
 
