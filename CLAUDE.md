@@ -15,7 +15,7 @@ Single-file educational web page: `ai-concepts.html` (dark-themed reference guid
 ```bash
 scripts/serve.sh          # http://localhost:8080 — open in a browser, hover terms, test nav
 scripts/check.sh          # static consistency checks (anchors, DEFS keys, no external refs)
-scripts/deploy.sh         # check + build public/ + firebase deploy  → https://ai-agent-basics.web.app
+scripts/deploy.sh         # check + build public/ + firebase deploy  → https://ai-basics-explained.web.app
 scripts/deploy.sh preview # same, but to a temporary preview channel
 ```
 
