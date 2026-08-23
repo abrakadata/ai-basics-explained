@@ -1513,12 +1513,12 @@
         <p style="font-size:0.84rem;margin:0">Ready-made agents ship with the app: <strong>Deep Research</strong> (multi-step web and document investigation with a cited report), <strong>Idea Generation</strong>, <strong>NotebookLM Enterprise</strong> (grounded synthesis and audio overviews over uploaded sources), and data agents for BigQuery. Each is a single agent in the section 1 sense: a loop of observe → plan → act over a tool set.</p>
       </div>
       <div class="card bl-accent">
-        <h4>🧩 Agent Designer &amp; Agent Gallery</h4>
-        <p style="font-size:0.84rem;margin:0">Business users build their own agents in <strong>Agent Designer</strong>, a no-code builder: describe the job in plain language, pick data sources and allowed actions, test, publish. Published agents — yours, Google's, and partner-built ones from vendors such as Salesforce, ServiceNow, Workday, Atlassian, and Adobe — are discovered in the <strong>Agent Gallery</strong>, an internal app store with admin-controlled visibility.</p>
+        <h4>🧩 No-code building &amp; Agent Gallery</h4>
+        <p style="font-size:0.84rem;margin:0">Business users build their own agents in <strong>Agent Studio</strong>'s no-code mode (formerly a separate tool called <strong>Agent Designer</strong>, now folded into Studio): describe the job in plain language, pick data sources and allowed actions, test, publish — no console or code required. Published agents — yours, Google's, and partner-built ones from vendors such as Salesforce, ServiceNow, Workday, Atlassian, and Adobe — are discovered in the <strong>Agent Gallery</strong>, an internal app store with admin-controlled visibility.</p>
       </div>
       <div class="card bl-accent">
         <h4>📝 Workspace Studio</h4>
-        <p style="font-size:0.84rem;margin:0">Inside Google Workspace, <strong>Workspace Studio</strong> lets users describe automations that span Gmail, Docs, Sheets, Drive, Meet, and Chat ("when a contract lands in this folder, summarise it, draft the reply, and post to the deal channel") and extend them to third-party apps or Apps Script. It is the same agent idea, scoped to the office suite.</p>
+        <p style="font-size:0.84rem;margin:0">Inside Google Workspace, <strong>Workspace Studio</strong> (announced in 2025 as <em>Workspace Flows</em>, renamed before general release) lets users describe automations that span Gmail, Docs, Sheets, Drive, Meet, and Chat ("when a contract lands in this folder, summarise it, draft the reply, and post to the deal channel") and extend them to third-party apps or Apps Script. It is the same agent idea, scoped to the office suite.</p>
       </div>
     </div>
 
@@ -1541,7 +1541,7 @@
       </div>
       <div class="card bl-green">
         <h4>🎨 Agent Studio</h4>
-        <p style="font-size:0.84rem;margin-bottom:0.7rem">A visual, low-code environment for designing an agent's reasoning loop, connecting data sources, attaching tools, and testing prompts. Agent Designer (the no-code tier used in the app) sits at one end of this spectrum, ADK at the other; Studio is the middle, and a prototype built here can be exported to ADK code when it outgrows the canvas.</p>
+        <p style="font-size:0.84rem;margin-bottom:0.7rem">A visual environment for designing an agent's reasoning loop, connecting data sources, attaching tools, and testing prompts. It now spans two tiers: a <em>no-code</em> mode (the former Agent Designer, which business users reach from the Gemini Enterprise app) and a <em>low-code</em> canvas for developers. ADK sits at the far end of the spectrum, and a prototype built in Studio can be exported to ADK code when it outgrows the canvas.</p>
         <div class="pills"><span class="pill pill-green">Low-code</span><span class="pill pill-green">Visual builder</span><span class="pill pill-green">Export to ADK</span></div>
       </div>
       <div class="card bl-green">
@@ -1658,7 +1658,7 @@
       <table>
         <thead><tr><th>Concept in this guide</th><th>Gemini Enterprise component</th><th>Notes</th></tr></thead>
         <tbody>
-          <tr><td><span class="pill pill-blue">AI Agent</span></td><td>Prebuilt agents (Deep Research, NotebookLM Enterprise), Agent Designer agents, ADK agents</td><td>Same observe → plan → act loop; differs only in who authored it and with what tool</td></tr>
+          <tr><td><span class="pill pill-blue">AI Agent</span></td><td>Prebuilt agents (Deep Research, NotebookLM Enterprise), Agent Studio no-code agents, ADK agents</td><td>Same observe → plan → act loop; differs only in who authored it and with what tool</td></tr>
           <tr><td><span class="pill pill-blue">LLM</span></td><td>Gemini 3.x, Gemma, third-party models via Model Garden</td><td>Swappable per agent; a configuration choice, not an architecture choice</td></tr>
           <tr><td><span class="pill pill-green">Production Runtime Harness</span></td><td>Agent Engine + Sessions + Memory Bank + Agent Gateway</td><td>Hosted and metered; accepts non-Google frameworks too</td></tr>
           <tr><td><span class="pill pill-green">Memory &amp; State</span></td><td>Sessions (short-term), Memory Bank (long-term)</td><td>Managed services, not libraries</td></tr>

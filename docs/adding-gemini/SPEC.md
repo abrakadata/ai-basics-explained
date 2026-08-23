@@ -24,7 +24,7 @@ All new anchors use the `ge-` prefix, in document order:
 ```
 ge-what          What is Gemini Enterprise?  (section head + lineage timeline)
 ge-layers        The Three Layers            (app / agent platform / infrastructure)
-ge-app           The Workplace App           (search, connectors, prebuilt agents, Agent Designer, Gallery, editions)
+ge-app           The Workplace App           (search, connectors, prebuilt agents, Agent Studio no-code mode (ex-Agent Designer), Gallery, editions)
 ge-platform      The Agent Platform          (ADK, Agent Studio, Agent Engine runtime, Memory Bank, Sessions, Model Garden)
 ge-governance    Governance & Operations     (Agent Gateway, Identity, Registry, Model Armor, observability, evaluation, simulation)
 ge-protocols     Open Protocols: A2A & MCP

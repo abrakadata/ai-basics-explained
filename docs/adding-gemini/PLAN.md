@@ -7,7 +7,7 @@ Implementation steps, in order. Tick as completed.
 - [x] **3. Section markup** — insert `<!-- GEMINI ENTERPRISE -->` block after the Swarms `.divider`, before Summary:
   - 4. head + lead + lineage timeline (Agentspace Dec 2024 → Gemini Enterprise Oct 2025 → Agent Platform Apr 2026)
   - Three Layers (`.layer` stack)
-  - Workplace App (connectors, prebuilt agents, Agent Designer, Gallery, Workspace Studio, editions)
+  - Workplace App (connectors, prebuilt agents, Agent Studio no-code mode (ex-Agent Designer), Gallery, Workspace Studio, editions)
   - Agent Platform (ADK, Agent Studio/Designer, Agent Engine: Sessions, Memory Bank, code sandbox, Model Garden)
   - Governance & Ops (Gateway, Identity, Registry, Model Armor, Observability, Evaluation, Simulation)
   - Protocols (A2A, MCP — with the two new `.term` markers)
