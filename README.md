@@ -6,6 +6,8 @@ A self-contained, single-file reference guide to AI agents, production/evaluatio
 
 **Check it:** `scripts/check.sh`
 
+**Live:** https://ai-agent-basics.web.app · **Deploy:** `scripts/deploy.sh`
+
 - `SPEC.md` — what the project is and how it's structured
 - `CLAUDE.md` — working rules for AI-assisted edits
 - `docs/PLAN-hover-cards.md` — original design plan for the glossary feature

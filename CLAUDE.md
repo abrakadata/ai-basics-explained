@@ -15,7 +15,11 @@ Single-file educational web page: `ai-concepts.html` (dark-themed reference guid
 ```bash
 scripts/serve.sh          # http://localhost:8080 — open in a browser, hover terms, test nav
 scripts/check.sh          # static consistency checks (anchors, DEFS keys, no external refs)
+scripts/deploy.sh         # check + build public/ + firebase deploy  → https://ai-agent-basics.web.app
+scripts/deploy.sh preview # same, but to a temporary preview channel
 ```
+
+Deploy only when asked; `public/` is a generated artefact — never edit it by hand or commit it.
 
 Run `scripts/check.sh` before every commit. After CSS/JS changes, also do the manual checks in SPEC §6 (hover a few terms, toggle nav groups, resize to 960px / 640px).
 
@@ -32,6 +36,6 @@ Conventional prefixes already in use: `feat:`, `fix:`, `style:`, `refactor:`, `c
 
 ## Don'ts
 
-- Don't rename `ai-concepts.html` or move it out of the root without checking the GitHub Pages URL.
+- Don't rename `ai-concepts.html` or move it out of the root — `scripts/deploy.sh` and external links depend on it.
 - Don't add light-mode, analytics, or a mobile nav toggle unless asked — they're roadmap items in SPEC §8, not assumed work.
 - Don't touch `docs/PLAN-hover-cards.md` except to add a note; it's the historical design record.

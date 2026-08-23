@@ -118,8 +118,8 @@ Manual checks after UI changes: hover every underlined term; collapse/expand eve
 
 ## 7. Deployment
 
-- Pushed to `main` on GitHub; served by GitHub Pages from the repo root.
-- `ai-concepts.html` sits at the repo root alongside this spec; there is no `index.html`, so the Pages URL includes the filename. Renaming it would break existing links.
+- **Primary: Firebase Hosting** — project `ai-agent-basics`, live at https://ai-agent-basics.web.app. `scripts/deploy.sh` runs the checks, copies `ai-concepts.html` into `public/` as both `index.html` and `ai-concepts.html` (so `/` and `/ai-concepts` both work), then runs `firebase deploy --only hosting`. `scripts/deploy.sh preview` publishes a 7-day preview channel instead. `public/` is generated and git-ignored; `firebase.json` / `.firebaserc` are committed.
+- Source of truth is `main` on GitHub (https://github.com/abrakadata/ai-agent-basics). `ai-concepts.html` stays at the repo root under that name.
 
 ## 8. Roadmap (not committed)
 
