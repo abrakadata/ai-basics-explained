@@ -9,6 +9,7 @@ A single-page, zero-dependency reference guide that explains three layers of mod
 1. **AI Agents** — what an agent is, the agent formula, anatomy, and the observe → plan → act loop.
 2. **AI Harnesses** — the production runtime (memory, tool execution, guardrails, orchestration loops, frameworks), the evaluation harness (trace replays, deterministic verifiers, CI/CD gating, eval tools), and the meta-harness paradigm.
 3. **Agent Swarms** — multi-agent architecture patterns, orchestration models, use cases, frameworks, and challenges.
+4. **Google Gemini Enterprise Ecosystem** — a vendor case study mapping Google's app / agent platform / infrastructure stack, governance services, and the A2A + MCP protocols onto the concepts above.
 
 Plus a **Summary & Comparison** section and an **Appendix** of eight annotated architecture diagrams (A–H).
 
@@ -36,10 +37,10 @@ The guide is educational content, not a product. Success = a reader can open one
                      Hover cards (.term, #term-card)
 <body>
   <nav id="nav">     fixed left sidebar, 290px, collapsible groups
-  <main id="main">   hero + 5 numbered sections + appendix
+  <main id="main">   hero + 6 numbered sections (incl. appendix)
   <script>           nav toggle / smooth scroll / IntersectionObserver active-link
   <div id="term-card" role="tooltip">
-  <script>           IIFE: DEFS object (22 terms) + show/hide/position logic
+  <script>           IIFE: DEFS object (24 terms) + show/hide/position logic
 ```
 
 ### 3.1 Sections and anchors
@@ -52,8 +53,9 @@ Every navigable target is an empty `<span class="anchor" id="…">` placed immed
 | 1 | What is an AI Agent? | `agent-what`, `agent-formula`, `agent-anatomy`, `agent-loop` |
 | 2 | The AI Harness | `harness-overview`; runtime: `rt-memory`, `rt-tools`, `rt-guardrails`, `rt-loops`, `rt-frameworks`; eval: `ev-overview`, `ev-traces`, `ev-verifiers`, `ev-cicd`, `ev-tools`; `meta-harness` |
 | 3 | Agent Swarms | `sw-what`, `sw-arch`, `sw-orchestration`, `sw-usecases`, `sw-frameworks`, `sw-challenges` |
-| 4 | Summary & Comparison | `summary` |
-| 5 | Architecture Examples (Appendix) | `appendix`, `app-single`, `app-hierarchical`, `app-sequential`, `app-parallel`, `app-refinement`, `app-eval`, `app-meta`, `app-blackboard` |
+| 4 | Google Gemini Enterprise Ecosystem | `ge-what`, `ge-layers`, `ge-app`, `ge-platform`, `ge-governance`, `ge-protocols`, `ge-devtools`, `ge-mapping`, `ge-considerations` |
+| 5 | Summary & Comparison | `summary` |
+| 6 | Architecture Examples (Appendix) | `appendix`, `app-single`, `app-hierarchical`, `app-sequential`, `app-parallel`, `app-refinement`, `app-eval`, `app-meta`, `app-blackboard` |
 
 ### 3.2 Navigation
 
@@ -80,7 +82,7 @@ Reusable classes used in `<main>` (keep using these rather than inventing new on
 
 Full design rationale lives in `docs/PLAN-hover-cards.md`. Summary of the **current** behaviour (which supersedes the plan where they differ):
 
-- Exactly **22 terms** are marked, each on its **first prose occurrence only**, in document order:
+- Exactly **24 terms** are marked, each on its **first prose occurrence only**, in document order:
   `ai-agent, agent-loop, tool, llm, harness, context-window, production-runtime, memory, sandboxing, guardrails, ralph-loop, evaluation-harness, trace, cicd, meta-harness, agent-swarm, orchestrator, blackboard, sequential-pipeline, parallel-fanout, iterative-refinement, prompt-injection`
 - Markup: `<span class="term" data-def="KEY">…</span>`. Never inside nav, diagram labels, table headers, or pills.
 - Definitions: `DEFS[KEY] = { title, body (HTML, 1–2 <p>), examples? (HTML, optional) }` in the second `<script>`. Every `data-def` must have a `DEFS` entry and vice versa.
@@ -100,7 +102,7 @@ CSS custom properties define the palette; use them, never hard-coded hex in new 
 --text #e2e8f0 · --muted #94a3b8 · --dim #4b5568 · --nav-w 290px · --radius 10px
 ```
 
-Colour semantics: **blue/accent = Agents**, **green = Harness/runtime**, **cyan = Meta-harness**, **amber = Swarms/emerging**, **violet = Appendix**, **rose = warnings/risks**.
+Colour semantics: **blue/accent = Agents** (also the Gemini Enterprise section, as agents-in-practice), **green = Harness/runtime**, **cyan = Meta-harness**, **amber = Swarms/emerging**, **violet = Appendix**, **rose = warnings/risks**.
 
 Responsive breakpoints: `≤960px` nav narrows to 210px and grids collapse to 1–2 columns; `≤640px` nav is hidden entirely and content goes full-width. There is currently no mobile nav toggle (open issue).
 
@@ -110,7 +112,7 @@ Run `scripts/check.sh` before committing. It verifies, without a browser:
 
 1. Every nav `href="#id"` has a matching `id="…"` anchor in `<main>`.
 2. Every id in the `sections[]` array exists in the document.
-3. The set of `data-def` keys equals the set of `DEFS` keys (22 each), and no `data-def` key appears more than once.
+3. The set of `data-def` keys equals the set of `DEFS` keys (24 each), and no `data-def` key appears more than once.
 4. No `http(s)://` `src`/`href` references (self-containment).
 5. `<style>` and `<script>` tags are balanced.
 
@@ -120,6 +122,8 @@ Manual checks after UI changes: hover every underlined term; collapse/expand eve
 
 - **Primary: Firebase Hosting** — project `ai-basics-explained`, live at https://ai-basics-explained.web.app. `scripts/deploy.sh` runs the checks, copies `ai-concepts.html` into `public/` as both `index.html` and `ai-concepts.html` (so `/` and `/ai-concepts` both work), then runs `firebase deploy --only hosting`. `scripts/deploy.sh preview` publishes a 7-day preview channel instead. `public/` is generated and git-ignored; `firebase.json` / `.firebaserc` are committed.
 - Source of truth is `main` on GitHub (https://github.com/abrakadata/ai-basics-explained). `ai-concepts.html` stays at the repo root under that name.
+
+Feature-level specs and plans live under `docs/<feature>/` (e.g. `docs/adding-gemini/`).
 
 ## 8. Roadmap (not committed)
 

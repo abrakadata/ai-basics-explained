@@ -28,7 +28,7 @@ Run `scripts/check.sh` before every commit. After CSS/JS changes, also do the ma
 - It's ~2,100 lines; locate by anchor id or the banner comments (`/*  LEFT NAV  */`, `<!--  AI AGENTS  -->`, `<!-- ── Hover Definition Cards`) rather than line numbers.
 - `DEFS` entries use template literals containing HTML — escape backticks inside definitions.
 - Prefer targeted edits over rewriting large blocks; the diagram markup (`.ad-*`) is dense and easy to break.
-- The 22 glossary terms are enumerated in SPEC §4; check there before adding a 23rd to avoid near-duplicates (e.g. "tool" vs "tool execution").
+- The 24 glossary terms are enumerated in SPEC §4; check there before adding a 25th to avoid near-duplicates (e.g. "tool" vs "tool execution"). Glossary keys and anchor ids must match `[a-z-]+` — `scripts/check.sh` ignores keys containing digits.
 
 ## Commits
 
