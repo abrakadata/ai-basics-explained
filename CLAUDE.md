@@ -19,7 +19,7 @@ scripts/deploy.sh         # check + build public/ + firebase deploy  → https:/
 scripts/deploy.sh preview # same, but to a temporary preview channel
 ```
 
-Deploy only when asked; `public/` is a generated artefact — never edit it by hand or commit it.
+Deploy only when asked; `public/` is a generated artefact — never edit it by hand or commit it. `/deploy [message]` (project skill in `.claude/skills/deploy/`) commits, pushes the current branch, and runs `scripts/deploy.sh` to production with no preview and no post-deploy check — the user verifies in PROD.
 
 Run `scripts/check.sh` before every commit. After CSS/JS changes, also do the manual checks in SPEC §6 (hover a few terms, toggle nav groups, resize to 960px / 640px).
 
