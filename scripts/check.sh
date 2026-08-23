@@ -4,6 +4,7 @@ set -u
 cd "$(dirname "$0")/.."
 F=ai-concepts.html; fail=0
 ok(){ echo "  ok   $1"; } ; bad(){ echo "  FAIL $1"; fail=1; }
+[ -f "$F" ] || { echo "  FAIL $F not found in $(pwd) — it must stay at the repo root"; exit 1; }
 
 echo "Checking $F"
 

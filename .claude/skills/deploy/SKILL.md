@@ -1,6 +1,6 @@
 ---
 name: deploy
-description: "Commit all pending changes, push the current branch, and deploy ai-concepts.html straight to Firebase production (https://ai-basics-explained.web.app). No preview channel and no post-deploy verification — the user inspects and tests in PROD themselves. Trigger: /deploy [optional commit message]."
+description: "Commit all pending changes, push the current branch, and deploy ai-concepts.html straight to Firebase production (https://agents-101.web.app). No preview channel and no post-deploy verification — the user inspects and tests in PROD themselves. Trigger: /deploy [optional commit message]."
 ---
 
 # /deploy
@@ -18,7 +18,7 @@ The user has explicitly chosen to verify in production by eye. Do **not** run a 
    - Do **not** add a `Co-Authored-By` or any other AI-attribution trailer — plain message only.
 3. **Push** — `git push -u origin HEAD`. Push whatever branch is checked out; never switch branches or merge into `main` on the user's behalf.
 4. **Deploy** — `scripts/deploy.sh` (no arguments). It runs `scripts/check.sh` first and aborts on any failure; if it aborts, report the failing check verbatim and stop — do not try to fix content as part of `/deploy`.
-5. **Report** — one short message: commit hash + subject, branch pushed, and the line `Live: https://ai-basics-explained.web.app`. If the branch is not `main`, add one sentence noting that `main` does not yet contain the commit.
+5. **Report** — one short message: commit hash + subject, branch pushed, and the line `Live: https://agents-101.web.app`. If the branch is not `main`, add one sentence noting that `main` does not yet contain the commit.
 
 ## Rules
 

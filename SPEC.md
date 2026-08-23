@@ -27,7 +27,7 @@ The guide is educational content, not a product. Success = a reader can open one
 
 ## 3. Document structure
 
-`ai-concepts.html` (~2,100 lines) is laid out as:
+`ai-concepts.html` (~2,450 lines) is laid out as:
 
 ```
 <head>
@@ -36,7 +36,7 @@ The guide is educational content, not a product. Success = a reader can open one
                      Responsive · Swarm node diagram · Appendix diagram system ·
                      Hover cards (.term, #term-card)
 <body>
-  <nav id="nav">     fixed left sidebar, 290px, collapsible groups
+  <nav id="nav">     fixed left sidebar, 290px, 7 collapsible groups
   <main id="main">   hero + 6 numbered sections (incl. appendix)
   <script>           nav toggle / smooth scroll / IntersectionObserver active-link
   <div id="term-card" role="tooltip">
@@ -60,7 +60,7 @@ Every navigable target is an empty `<span class="anchor" id="…">` placed immed
 ### 3.2 Navigation
 
 - Three nesting levels: `.nav-l0` (group), `.nav-l1`, `.nav-l2`.
-- Collapsible groups use `toggle(id)`; each group has a children container `#g-<name>` and a caret `#g-<name>-c`. All groups default to `open`.
+- Collapsible groups use `toggle(id)`; each group has a children container `#g-<name>` and a caret `#g-<name>-c`. Groups: `agents, harness, runtime, eval, swarms, gemini, appendix` (`runtime`/`eval` nest inside `harness`). All groups default to `open`.
 - Links call `navClick(event, id)` → `scrollIntoView({behavior:'smooth'})`.
 - An `IntersectionObserver` (rootMargin `-8% 0px -82% 0px`) marks the link whose anchor is near the top of the viewport as `.active`. Appendix anchors are intentionally **not** in `sections[]`.
 - Nav scrolls on hover with an auto-hiding scrollbar (commit `ec997df`).
@@ -83,8 +83,8 @@ Reusable classes used in `<main>` (keep using these rather than inventing new on
 Full design rationale lives in `docs/PLAN-hover-cards.md`. Summary of the **current** behaviour (which supersedes the plan where they differ):
 
 - Exactly **24 terms** are marked, each on its **first prose occurrence only**, in document order:
-  `ai-agent, agent-loop, tool, llm, harness, context-window, production-runtime, memory, sandboxing, guardrails, ralph-loop, evaluation-harness, trace, cicd, meta-harness, agent-swarm, orchestrator, blackboard, sequential-pipeline, parallel-fanout, iterative-refinement, prompt-injection`
-- Markup: `<span class="term" data-def="KEY">…</span>`. Never inside nav, diagram labels, table headers, or pills.
+  `ai-agent, agent-loop, tool, llm, harness, context-window, production-runtime, memory, sandboxing, guardrails, ralph-loop, evaluation-harness, trace, cicd, meta-harness, agent-swarm, orchestrator, blackboard, sequential-pipeline, parallel-fanout, iterative-refinement, prompt-injection, mcp, agent-to-agent`
+- Markup: `<span class="term" data-def="KEY">…</span>`. Never inside nav, diagram labels, table header cells (`<th>`), or pills. A term's first prose occurrence may be the name column of a table body (`sequential-pipeline`, `parallel-fanout`, `iterative-refinement` live in the §3 orchestration-patterns table).
 - Definitions: `DEFS[KEY] = { title, body (HTML, 1–2 <p>), examples? (HTML, optional) }` in the second `<script>`. Every `data-def` must have a `DEFS` entry and vice versa.
 - Card: one shared `#term-card`, filled on `mouseenter`/`focus`, hidden after a 120 ms delay on `mouseleave`/`blur`. **Positioned centred in the viewport** (`top:50%; left:50%; translate(-50%,-50%)`) — the plan's above/below flip logic was replaced in commit `1849a91`.
 - Text colour is uniform throughout the card (no dimmed examples block — commit `9b42d1f`).
@@ -120,7 +120,7 @@ Manual checks after UI changes: hover every underlined term; collapse/expand eve
 
 ## 7. Deployment
 
-- **Primary: Firebase Hosting** — project `ai-basics-explained`, live at https://ai-basics-explained.web.app. `scripts/deploy.sh` runs the checks, copies `ai-concepts.html` into `public/` as both `index.html` and `ai-concepts.html` (so `/` and `/ai-concepts` both work), then runs `firebase deploy --only hosting`. `scripts/deploy.sh preview` publishes a 7-day preview channel instead. `public/` is generated and git-ignored; `firebase.json` / `.firebaserc` are committed.
+- **Primary: Firebase Hosting** — project `ai-basics-explained` (display name "Agents-101"; the project ID is immutable), live at https://agents-101.web.app. The project has two Hosting sites, both declared in `firebase.json`: `agents-101` serves the guide; `ai-basics-explained` (the original URL, https://ai-basics-explained.web.app) holds no content and 301-redirects every path to `agents-101.web.app`. `scripts/deploy.sh` runs the checks, copies `ai-concepts.html` into `public/` as both `index.html` and `ai-concepts.html` (so `/` and `/ai-concepts` both work), creates the empty `public-redirect/` root for the redirect site, then runs `firebase deploy --only hosting`. `scripts/deploy.sh preview` publishes a 7-day preview channel of `agents-101` instead. `public/` and `public-redirect/` are generated and git-ignored; `firebase.json` / `.firebaserc` are committed.
 - Source of truth is `main` on GitHub (https://github.com/abrakadata/ai-basics-explained). `ai-concepts.html` stays at the repo root under that name.
 
 Feature-level specs and plans live under `docs/<feature>/` (e.g. `docs/adding-gemini/`).

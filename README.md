@@ -2,11 +2,11 @@
 
 A self-contained, single-file reference guide to AI agents, production/evaluation harnesses, the meta-harness paradigm, agent swarms, and a Google Gemini Enterprise ecosystem case study — with a collapsible nav, hover-over glossary cards for 24 key terms, and eight annotated architecture diagrams.
 
-**Run it:** open `ai-concepts.html` in a browser, or `scripts/serve.sh` → http://localhost:8080
+**Run it:** open `ai-concepts.html` in a browser, or `scripts/serve.sh` → http://localhost:8080/ai-concepts.html
 
 **Check it:** `scripts/check.sh`
 
-**Live:** https://ai-basics-explained.web.app · **Deploy:** `scripts/deploy.sh`
+**Live:** https://agents-101.web.app · **Deploy:** `scripts/deploy.sh`
 
 - `SPEC.md` — what the project is and how it's structured
 - `CLAUDE.md` — working rules for AI-assisted edits

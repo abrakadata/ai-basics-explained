@@ -1,13 +1,24 @@
 {
-  "hosting": {
-    "public": "public",
-    "ignore": ["firebase.json", "**/.*"],
-    "cleanUrls": true,
-    "headers": [
-      {
-        "source": "**/*.html",
-        "headers": [{ "key": "Cache-Control", "value": "public, max-age=300" }]
-      }
-    ]
-  }
+  "hosting": [
+    {
+      "site": "agents-101",
+      "public": "public",
+      "ignore": ["firebase.json", "**/.*"],
+      "cleanUrls": true,
+      "headers": [
+        {
+          "source": "**/*.html",
+          "headers": [{ "key": "Cache-Control", "value": "public, max-age=300" }]
+        }
+      ]
+    },
+    {
+      "site": "ai-basics-explained",
+      "public": "public-redirect",
+      "redirects": [
+        { "source": "/", "destination": "https://agents-101.web.app/", "type": 301 },
+        { "source": "/:path*", "destination": "https://agents-101.web.app/:path*", "type": 301 }
+      ]
+    }
+  ]
 }
