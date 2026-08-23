@@ -9,7 +9,7 @@ ai-concepts.html        the entire site — source of truth, must stay at the re
 SPEC.md                 structure, anchor ids, class vocabulary, glossary terms, manual test checklist, roadmap
 README.md               one-screen overview for humans
 scripts/                serve.sh / check.sh / deploy.sh
-docs/                   design records (PLAN-hover-cards.md, adding-gemini/) — historical, append-only
+docs/                   design records (PLAN-hover-cards.md, adding-gemini/, google-agentic-dev/) — historical, append-only
 .claude/skills/deploy/  the /deploy skill (tracked); .claude/settings*.json are per-machine and ignored
 firebase.json .firebaserc   hosting config (committed; two sites — agents-101 serves, ai-basics-explained redirects); public/, public-redirect/ and .firebase/ are generated and ignored
 ```
@@ -19,7 +19,7 @@ firebase.json .firebaserc   hosting config (committed; two sites — agents-101 
 - **One file, zero dependencies.** Everything lives in `ai-concepts.html`. Never add external scripts, stylesheets, fonts, images, or a build step. No npm, no frameworks. Never create a second copy of the file (`index.html`, `… dup.html`, `… - Copy.html`) — they're git-ignored for a reason; `deploy.sh` generates `public/index.html`.
 - **Use the existing vocabulary.** Reuse the CSS custom properties (`--accent`, `--bg2`, …) and component classes listed in SPEC §3.3 / §5. Don't introduce hard-coded colours or one-off class names when an existing one fits.
 - **Keep the three anchor lists in sync** whenever you add/rename/remove a section: the `<span class="anchor" id>` in `<main>`, the `<a href="#id">` in `#nav`, and the `sections[]` array in the first `<script>` (appendix ids are deliberately excluded from `sections[]`).
-- **Glossary rules** (hover cards): one `data-def` per term, first prose occurrence only, never inside nav/diagrams/tables/pills; every `data-def` key must exist in `DEFS` and vice versa. Card text must *complement* the body text, not repeat it. Cards are centred in the viewport on purpose — don't reintroduce anchored positioning.
+- **Glossary rules** (hover cards): one `data-def` per term, first prose occurrence only, never inside nav/diagrams/table headers/pills/code blocks; every `data-def` key must exist in `DEFS` and vice versa. Card text must *complement* the body text, not repeat it. Cards are centred in the viewport on purpose — don't reintroduce anchored positioning.
 - **Prose quality matters as much as code.** Plain language, expand acronyms on first use, concrete examples. Match the existing voice.
 
 ## Workflow
@@ -43,14 +43,14 @@ This project is now actively growing. For anything bigger than a copy fix or a s
 2. **Update `SPEC.md`** in the same change: new anchors in §3, new classes in §5, new glossary terms in §4, and tick or amend the roadmap in §8. SPEC must always describe the file as it is.
 3. **Extend `scripts/check.sh`** when a feature introduces a new invariant (a new id list, a new data attribute, …). Every rule in "Ground rules" that can be checked statically should be.
 4. **Keep it single-file.** If a feature seems to need a library, an API call, or a build step, stop and discuss alternatives first — that constraint is the product.
-5. **Content features** (new sections, case studies, diagrams) reuse the existing diagram (`.ad-*`), card, and pill markup; look at a neighbouring section and copy its structure.
+5. **Content features** (new sections, case studies, diagrams) reuse the existing diagram (`.ad-*`), card, and pill markup; look at a neighbouring section and copy its structure. In-body links to other anchors use `<a class="xref" href="#id" onclick="navClick(event,'id')">`; code snippets use `<pre class="code">`, ≤ 12 lines, Python only.
 
 ## Editing tips for this file
 
-- It's ~2,100 lines; locate by anchor id or the banner comments (`/*  LEFT NAV  */`, `<!--  AI AGENTS  -->`, `<!-- ── Hover Definition Cards`) rather than line numbers.
+- It's ~2,950 lines; locate by anchor id or the banner comments (`/*  LEFT NAV  */`, `<!--  AI AGENTS  -->`, `<!-- ── Hover Definition Cards`) rather than line numbers.
 - `DEFS` entries use template literals containing HTML — escape backticks inside definitions.
 - Prefer targeted edits over rewriting large blocks; the diagram markup (`.ad-*`) is dense and easy to break.
-- The 24 glossary terms are enumerated in SPEC §4; check there before adding a 25th to avoid near-duplicates (e.g. "tool" vs "tool execution"). Glossary keys and anchor ids must match `[a-z-]+` — `scripts/check.sh` ignores keys containing digits.
+- The 25 glossary terms are enumerated in SPEC §4; check there before adding a 26th to avoid near-duplicates (e.g. "tool" vs "tool execution"). Glossary keys and anchor ids must match `[a-z-]+` — `scripts/check.sh` ignores keys containing digits.
 
 ## Commits
 

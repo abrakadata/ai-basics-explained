@@ -275,6 +275,40 @@
     /* ── Divider ─────────────────────────────────────────────── */
     .divider { height: 1px; background: var(--border); margin: 3.5rem 0; }
 
+    /* ── In-body cross-links & code snippets ─────────────────── */
+    .xref {
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 1px solid var(--dim);
+      transition: color .15s, border-color .15s;
+    }
+    .xref:hover, .xref:focus { color: var(--accent2); border-bottom-color: var(--accent2); outline: none; }
+    h4 .xref { border-bottom-color: transparent; }
+    h4 .xref:hover, h4 .xref:focus { border-bottom-color: var(--accent2); }
+    pre.code {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.85rem 1rem;
+      margin: 0.75rem 0 1.25rem;
+      font-family: "SF Mono", "Fira Code", monospace;
+      font-size: 0.78rem;
+      line-height: 1.55;
+      color: var(--text);
+      white-space: pre;
+      overflow-x: auto;
+    }
+    pre.code .c { color: var(--muted); }
+    #main code:not(pre code) {
+      font-family: "SF Mono", "Fira Code", monospace;
+      font-size: 0.82em;
+      background: rgba(99,102,241,.12);
+      padding: 0.05rem 0.3rem;
+      border-radius: 3px;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
     /* ── Hero ────────────────────────────────────────────────── */
     .hero {
       padding: 0.5rem 0 3rem;
@@ -715,6 +749,46 @@
     </div>
   </div>
 
+  <!-- Google ADK -->
+  <div class="nav-group">
+    <div class="nav-l0" onclick="toggle('g-adk')">
+      <span>Google ADK</span>
+      <span class="nbadge nb-blue">Deep dive</span>
+      <span class="caret" id="g-adk-c">▶</span>
+    </div>
+    <div class="nav-children open" id="g-adk">
+      <a class="nav-l1" href="#adk-what"    onclick="navClick(event,'adk-what')">What is ADK?</a>
+      <a class="nav-l1" href="#adk-anatomy" onclick="navClick(event,'adk-anatomy')">Anatomy of an ADK Agent</a>
+
+      <!-- Building sub-group -->
+      <div class="nav-l1 sub-header" onclick="toggle('g-adk-build')">
+        <span>Building</span>
+        <span class="caret" id="g-adk-build-c">▶</span>
+      </div>
+      <div class="nav-children open" id="g-adk-build">
+        <a class="nav-l2" href="#adk-tools"     onclick="navClick(event,'adk-tools')">Tools</a>
+        <a class="nav-l2" href="#adk-workflow"  onclick="navClick(event,'adk-workflow')">Workflow Agents</a>
+        <a class="nav-l2" href="#adk-multi"     onclick="navClick(event,'adk-multi')">Multi-Agent Hierarchies</a>
+        <a class="nav-l2" href="#adk-state"     onclick="navClick(event,'adk-state')">Sessions, State &amp; Memory</a>
+        <a class="nav-l2" href="#adk-callbacks" onclick="navClick(event,'adk-callbacks')">Callbacks &amp; Guardrails</a>
+      </div>
+
+      <!-- Shipping sub-group -->
+      <div class="nav-l1 sub-header" onclick="toggle('g-adk-ship')">
+        <span>Shipping</span>
+        <span class="caret" id="g-adk-ship-c">▶</span>
+      </div>
+      <div class="nav-children open" id="g-adk-ship">
+        <a class="nav-l2" href="#adk-eval" onclick="navClick(event,'adk-eval')">Evaluating Agents</a>
+        <a class="nav-l2" href="#adk-run"  onclick="navClick(event,'adk-run')">Running &amp; Deploying</a>
+        <a class="nav-l2" href="#adk-a2a"  onclick="navClick(event,'adk-a2a')">Interoperability (A2A)</a>
+      </div>
+
+      <a class="nav-l1" href="#adk-walkthrough" onclick="navClick(event,'adk-walkthrough')">Worked Example</a>
+      <a class="nav-l1" href="#adk-pitfalls"    onclick="navClick(event,'adk-pitfalls')">Pitfalls &amp; Considerations</a>
+    </div>
+  </div>
+
   <!-- Summary -->
   <div class="nav-group">
     <a class="nav-l0" href="#summary" onclick="navClick(event,'summary')">Summary &amp; Comparison</a>
@@ -758,6 +832,7 @@
       <span class="pill pill-cyan">Meta-Harness</span>
       <span class="pill pill-amber">Agent Swarms</span>
       <span class="pill pill-blue">Gemini Enterprise</span>
+      <span class="pill pill-blue">Google ADK</span>
     </div>
   </div>
 
@@ -1535,8 +1610,8 @@
 
     <div class="grid2">
       <div class="card bl-green">
-        <h4>🛠️ Agent Development Kit (ADK)</h4>
-        <p style="font-size:0.84rem;margin-bottom:0.7rem">An open-source, code-first framework — stable 1.0 in Python, TypeScript, Go, and Java — for defining agents, their tools, and how they compose. It has first-class <em>workflow agents</em> (sequential, parallel, loop) and supports a supervisor agent that routes to sub-agents, so the swarm topologies from section 3 are a few lines of configuration rather than custom plumbing. ADK agents are model-agnostic and can run anywhere, not only on Google Cloud.</p>
+        <h4><a class="xref" href="#adk-what" onclick="navClick(event,'adk-what')">🛠️ Agent Development Kit (ADK) →</a></h4>
+        <p style="font-size:0.84rem;margin-bottom:0.7rem">An open-source, code-first framework — stable 1.0 in Python, TypeScript, Go, and Java — for defining agents, their tools, and how they compose. It has first-class <span class="term" data-def="workflow-agent">workflow agents</span> (sequential, parallel, loop) and supports a supervisor agent that routes to sub-agents, so the swarm topologies from section 3 are a few lines of configuration rather than custom plumbing. ADK agents are model-agnostic and can run anywhere, not only on Google Cloud.</p>
         <div class="pills"><span class="pill pill-green">Open source</span><span class="pill pill-green">4 languages</span><span class="pill pill-green">Workflow agents</span><span class="pill pill-amber">Multi-agent</span></div>
       </div>
       <div class="card bl-green">
@@ -1711,13 +1786,432 @@
   <div class="divider"></div>
 
   <!-- ═══════════════════════════════════════════════════════════ -->
+  <!--  GOOGLE ADK                                                 -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <div class="section">
+    <span class="anchor" id="adk-what"></span>
+    <div class="stag stag-blue">Developer Deep Dive</div>
+    <h2><span class="sec-num">5.</span>Developing Agents with Google ADK</h2>
+    <p class="lead">Section 4 placed the <strong>Agent Development Kit (ADK)</strong> on the map as Google's code-first way to build agents. This section opens the box. Every ADK construct is the concrete implementation of something this guide has already defined: an <code>LlmAgent</code> is the agent anatomy from section 1, the <code>Runner</code> with its session and memory services is the production runtime harness from section 2, workflow and supervisor agents are the swarm patterns from section 3, and <code>adk eval</code> is the evaluation harness. If you can read sections 1–3, you can read any ADK sample; by the end of this one you should be able to write one.</p>
+
+    <p>ADK is an open-source framework (Apache-2.0) that reached a stable 1.0 in Python first and now ships in <strong>Python, TypeScript, Go, and Java</strong>. The Python version is the reference implementation and the one with the most samples, so the snippets below are Python; the other languages mirror the same class names and concepts, with small gaps in what is supported at any given moment. It is model-agnostic — Gemini is the default, but any model behind an OpenAI-compatible or LiteLLM endpoint works — and deployment-agnostic: the same agent runs on a laptop, in a container, or on the managed Agent Engine runtime.</p>
+
+    <div class="callout callout-blue">
+      <span class="callout-icon">🧭</span>
+      <p><strong>When to pick ADK over Agent Studio:</strong> Studio is the right tool while an agent is a prompt, a data source, and a couple of attached tools. The moment you need a custom tool with real code, deterministic control flow, automated tests, or version control, you have outgrown the canvas — and Studio's "export to ADK" is the hand-off. Think of Studio as the sketch and ADK as the engineering drawing.</p>
+    </div>
+
+    <h4 style="margin-top:1.5rem">The 60-second agent</h4>
+    <p>An ADK project is a Python package with a <code>root_agent</code> in it. Nothing else is required to get a working agent with a chat UI:</p>
+<pre class="code"><span class="c"># pip install google-adk  ·  adk create hello_agent  ·  adk web</span>
+<span class="c"># hello_agent/agent.py</span>
+from google.adk.agents import LlmAgent
+
+root_agent = LlmAgent(
+    name="hello_agent",
+    model="gemini-2.5-flash",
+    description="Answers questions about this guide.",
+    instruction="You are a concise tutor. Answer in plain language.",
+)</pre>
+    <p>Run <code>adk web</code> in the parent directory and a local development UI opens, with a chat panel on one side and — this is the part worth noticing — an <strong>event trace</strong> on the other: every model call, tool call, and state change, in order. That trace is the agent loop from section 1 made visible, and it is the raw material for everything in the "Shipping" half of this section.</p>
+  </div>
+
+  <!-- Anatomy -->
+  <div class="subsection">
+    <span class="anchor" id="adk-anatomy"></span>
+    <h3>Anatomy of an ADK Agent</h3>
+    <p>Section 1 described a fully capable agent as five layers: Goal, Reason, Act, Observe, and Memory. The fields of an <code>LlmAgent</code> are those layers written down as configuration. The table is the whole mental model; everything later in this section is a deeper look at one row.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Anatomy layer (§1)</th><th><code>LlmAgent</code> field</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Goal</strong></td><td><code>instruction</code>, <code>description</code></td><td><code>instruction</code> is the system prompt the model sees. <code>description</code> is what <em>other agents</em> see when deciding whether to hand work to this one — it matters only in multi-agent setups, and it matters a lot there.</td></tr>
+          <tr><td><strong>Reason</strong></td><td><code>model</code>, <code>generate_content_config</code></td><td>Which LLM does the thinking, and with what sampling settings. A string like <code>"gemini-2.5-pro"</code>, or a <code>LiteLlm(...)</code> wrapper for a third-party model.</td></tr>
+          <tr><td><strong>Act</strong></td><td><code>tools</code></td><td>A list of Python functions, built-in tools, MCP toolsets, or other agents wrapped as tools. The model sees their names, docstrings, and signatures.</td></tr>
+          <tr><td><strong>Observe</strong></td><td><em>(the Runner)</em></td><td>Not a field: the runner feeds every tool result back into the next model call automatically. You observe it in the event stream.</td></tr>
+          <tr><td><strong>Memory</strong></td><td><code>output_key</code>, session state, memory service</td><td><code>output_key="draft"</code> saves the agent's final reply into session state under that key, where the next agent — or the next turn — can read it.</td></tr>
+          <tr><td><strong>Delegation</strong></td><td><code>sub_agents</code></td><td>Agents this one may transfer control to. The hook that turns a single agent into the root of a hierarchy (see <a class="xref" href="#adk-multi" onclick="navClick(event,'adk-multi')">Multi-Agent Hierarchies</a>).</td></tr>
+          <tr><td><strong>Guardrails</strong></td><td><code>before_*</code> / <code>after_*</code> callbacks</td><td>Six interception points around the agent, the model call, and each tool call (see <a class="xref" href="#adk-callbacks" onclick="navClick(event,'adk-callbacks')">Callbacks &amp; Guardrails</a>).</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout callout-green">
+      <span class="callout-icon">⚙️</span>
+      <p><strong>The harness is the Runner.</strong> An <code>LlmAgent</code> on its own does nothing; it is a description. The <code>Runner</code> owns the loop — it builds the model request from instruction, history, and state; sends it; executes whatever tools the model asked for; appends the results; and goes round again until the model replies without a tool call. <code>adk web</code> and <code>adk run</code> construct a runner for you; in production you construct it yourself, which is where you choose the session and memory services from section 2.</p>
+    </div>
+  </div>
+
+  <!-- Tools -->
+  <div class="subsection">
+    <span class="anchor" id="adk-tools"></span>
+    <h3>Tools</h3>
+    <p>A tool is the only way an agent affects anything outside its context window. ADK's design choice is that <strong>a tool is a plain function</strong>: the name, the type-hinted parameters, and the docstring are turned into the schema the model sees. Write the docstring for the model, not for a human colleague — it is the model's only manual.</p>
+<pre class="code">def get_exchange_rate(base: str, quote: str) -&gt; dict:
+    """Return today's exchange rate between two ISO currency codes.
+
+    Args:
+        base: The currency to convert from, e.g. "EUR".
+        quote: The currency to convert to, e.g. "USD".
+    """
+    return {"status": "success", "rate": lookup(base, quote)}
+
+root_agent = LlmAgent(..., tools=[get_exchange_rate])</pre>
+    <p>Returning a dictionary with a <code>status</code> key is a convention, not a rule, but it is a good one: the model reads the result as text, and an explicit <code>"status": "error"</code> with a reason gives it something to reason about instead of a stack trace.</p>
+
+    <div class="grid2">
+      <div class="card bl-accent">
+        <h4>🔧 Function tools</h4>
+        <p style="font-size:0.84rem;margin:0">Any Python callable. Async functions are fine, and <em>long-running</em> tools can pause the agent for a human approval step and resume later. A tool that needs to read or write session state takes a <code>ToolContext</code> parameter, which the runner injects.</p>
+      </div>
+      <div class="card bl-accent">
+        <h4>📦 Built-in tools</h4>
+        <p style="font-size:0.84rem;margin:0">Tools that execute inside the model service rather than in your process: Google Search grounding, a code-execution sandbox, and retrieval over an indexed corpus. They are cheap to add and hard to customise, and there are restrictions on mixing them with other tools in one agent — check the current docs before designing around them.</p>
+      </div>
+      <div class="card bl-accent">
+        <h4>🔌 MCP and OpenAPI toolsets</h4>
+        <p style="font-size:0.84rem;margin:0">A <em>toolset</em> is a tool factory. <code>McpToolset</code> connects to any MCP server (section 4) and exposes whatever it offers; <code>OpenAPIToolset</code> reads an OpenAPI spec and generates one tool per operation. Both turn integration work into configuration.</p>
+      </div>
+      <div class="card bl-amber">
+        <h4>🤖 Agents as tools</h4>
+        <p style="font-size:0.84rem;margin:0"><code>AgentTool(agent=researcher)</code> wraps an entire agent so the caller can invoke it like a function: ask, wait, get an answer back, keep control. This is the alternative to delegation — the difference is covered under <a class="xref" href="#adk-multi" onclick="navClick(event,'adk-multi')">Multi-Agent Hierarchies</a>.</p>
+      </div>
+    </div>
+
+    <div class="callout callout-amber">
+      <span class="callout-icon">💡</span>
+      <p><strong>Section 2, revisited:</strong> the runtime harness "executes tool calls the model cannot run itself". In ADK that execution happens in your process, with your credentials, unless you deploy to Agent Engine, where it transits the Agent Gateway. Either way the function you wrote is the security boundary — validate its inputs as if the model were an untrusted caller, because it is.</p>
+    </div>
+  </div>
+
+  <!-- Workflow agents -->
+  <div class="subsection">
+    <span class="anchor" id="adk-workflow"></span>
+    <h3>Workflow Agents</h3>
+    <p>Section 3 listed three orchestration patterns — sequential pipeline, parallel fan-out, iterative refinement — and the appendix draws each one. ADK ships them as three classes. The defining property of a workflow agent is that <strong>no LLM decides the control flow</strong>: the order is fixed in code, which makes these agents deterministic, cheap, and testable in a way an LLM-driven orchestrator never is.</p>
+
+    <div class="grid3">
+      <div class="card bl-accent">
+        <h4>➡️ <code>SequentialAgent</code></h4>
+        <p style="font-size:0.84rem;margin:0 0 0.6rem">Runs its <code>sub_agents</code> one after another, in order, in the same session. Each agent writes to state with <code>output_key</code>; the next reads it via <code>{placeholders}</code> in its instruction.</p>
+        <p style="font-size:0.8rem;margin:0;color:var(--muted)">Pattern: <a class="xref" href="#app-sequential" onclick="navClick(event,'app-sequential')">appendix C</a></p>
+      </div>
+      <div class="card bl-accent">
+        <h4>⏸️ <code>ParallelAgent</code></h4>
+        <p style="font-size:0.84rem;margin:0 0 0.6rem">Runs its <code>sub_agents</code> concurrently, each in its own branch of the session. Give each a distinct <code>output_key</code>; a following sequential step aggregates them.</p>
+        <p style="font-size:0.8rem;margin:0;color:var(--muted)">Pattern: <a class="xref" href="#app-parallel" onclick="navClick(event,'app-parallel')">appendix D</a></p>
+      </div>
+      <div class="card bl-accent">
+        <h4>🔁 <code>LoopAgent</code></h4>
+        <p style="font-size:0.84rem;margin:0 0 0.6rem">Repeats its <code>sub_agents</code> until <code>max_iterations</code> or until a tool sets <code>tool_context.actions.escalate = True</code> — the "good enough" signal from a critic.</p>
+        <p style="font-size:0.8rem;margin:0;color:var(--muted)">Pattern: <a class="xref" href="#app-refinement" onclick="navClick(event,'app-refinement')">appendix E</a></p>
+      </div>
+    </div>
+
+<pre class="code">writer = LlmAgent(name="writer", model=M, instruction="Draft a summary of: {topic}",
+                  output_key="draft")
+critic = LlmAgent(name="critic", model=M, tools=[approve],
+                  instruction="Review {draft}. Call approve() only if it is accurate and under 150 words; "
+                              "otherwise list the problems.", output_key="feedback")
+reviser = LlmAgent(name="reviser", model=M, output_key="draft",
+                   instruction="Rewrite {draft} fixing: {feedback}")
+
+root_agent = SequentialAgent(name="pipeline", sub_agents=[
+    writer,
+    LoopAgent(name="refine", max_iterations=3, sub_agents=[critic, reviser]),
+])</pre>
+    <p>Three things to notice. The <code>{topic}</code> and <code>{draft}</code> placeholders are ADK's state injection — the runner substitutes the current session-state value before each model call. The critic's <code>approve</code> tool is where the loop's exit condition lives (its body sets <code>escalate</code>). And <code>reviser</code> writes back to the same <code>draft</code> key, so the loop converges on one artefact instead of accumulating versions. Workflow agents compose freely: a <code>LoopAgent</code> inside a <code>SequentialAgent</code> is the whole generator–critic pattern in seven lines.</p>
+  </div>
+
+  <!-- Multi-agent -->
+  <div class="subsection">
+    <span class="anchor" id="adk-multi"></span>
+    <h3>Multi-Agent Hierarchies</h3>
+    <p>Workflow agents hard-code the topology. When the right next step depends on the request — a support triage, a research planner — you want the <strong>hierarchical orchestrator-worker</strong> pattern from <a class="xref" href="#sw-orchestration" onclick="navClick(event,'sw-orchestration')">section 3</a> and <a class="xref" href="#app-hierarchical" onclick="navClick(event,'app-hierarchical')">appendix B</a>, where an LLM decides. ADK gives you two mechanisms, and choosing between them is the most common design decision in an ADK codebase.</p>
+
+    <div class="grid2">
+      <div class="card bl-amber">
+        <h4>🔀 Delegation via <code>sub_agents</code></h4>
+        <p style="font-size:0.84rem;margin:0 0 0.6rem">Listing agents in a parent's <code>sub_agents</code> lets the parent's model call a built-in <code>transfer_to_agent</code> function. Control <em>moves</em>: the sub-agent now talks to the user directly, in the same session, until it finishes or transfers onward. The parent's <code>description</code> of each child is what the model routes on.</p>
+        <p style="font-size:0.8rem;margin:0;color:var(--muted)">Use for: routing, triage, "hand me to the specialist".</p>
+      </div>
+      <div class="card bl-amber">
+        <h4>📞 Invocation via <code>AgentTool</code></h4>
+        <p style="font-size:0.84rem;margin:0 0 0.6rem">Wrapping a child in <code>AgentTool</code> makes it a function the parent calls and returns from. Control <em>stays</em> with the parent, which sees the child's answer as a tool result and continues its own reasoning. The child never talks to the user.</p>
+        <p style="font-size:0.8rem;margin:0;color:var(--muted)">Use for: "get me a fact", sub-tasks whose result the parent must combine.</p>
+      </div>
+    </div>
+
+<pre class="code">billing = LlmAgent(name="billing", model=M, description="Handles invoices, refunds and payment questions.", ...)
+tech    = LlmAgent(name="tech",    model=M, description="Handles bugs, outages and how-to questions.", ...)
+
+root_agent = LlmAgent(
+    name="front_desk", model=M,
+    instruction="Greet the user, work out what they need, and transfer to the right specialist.",
+    sub_agents=[billing, tech],           <span class="c"># LLM-driven delegation</span>
+    tools=[AgentTool(agent=fact_checker)], <span class="c"># synchronous call-and-return</span>
+)</pre>
+    <p>The hierarchy is a real tree: every agent has at most one parent, and the tree is what the development UI draws and what the trace is organised by. Two practical rules follow. Write each <code>description</code> as if it were a routing table entry, because it is. And keep the tree shallow — each transfer is a fresh model call with a fresh view of the conversation, so a four-level hierarchy pays four times for the same context (the <em>coordination overhead</em> and <em>context fragmentation</em> challenges from section 3 are not abstract here).</p>
+  </div>
+
+  <!-- Sessions, state, memory -->
+  <div class="subsection">
+    <span class="anchor" id="adk-state"></span>
+    <h3>Sessions, State &amp; Memory</h3>
+    <p>Section 2 split memory into a short-term tier (the working state of one task) and a long-term tier (facts that outlive it). ADK names the two tiers <strong>Session</strong> and <strong>Memory</strong>, and puts each behind a service interface so the implementation is a deployment choice rather than an architecture choice — the same code runs against an in-memory store on a laptop and against managed services in production.</p>
+
+    <div class="grid2">
+      <div class="card bl-green">
+        <h4>🗂️ Session &amp; state</h4>
+        <p style="font-size:0.84rem;margin:0">A <strong>session</strong> is one conversation: its event history plus a <code>state</code> dictionary. State is what tools and agents read and write (<code>tool_context.state["cart"] = …</code>) and what <code>{placeholders}</code> are filled from. Implementations: <code>InMemorySessionService</code> (dev), <code>DatabaseSessionService</code> (any SQL database), <code>VertexAiSessionService</code> (the managed Sessions service from section 4).</p>
+      </div>
+      <div class="card bl-green">
+        <h4>🧠 Memory</h4>
+        <p style="font-size:0.84rem;margin:0">A <strong>memory service</strong> stores searchable knowledge across sessions. A finished session is <em>added</em> to memory; later agents <em>search</em> it through a <code>load_memory</code> tool or have relevant memories preloaded into the prompt. Implementations: in-memory for dev, <code>VertexAiMemoryBankService</code> for the managed Memory Bank, which extracts durable facts rather than storing raw transcripts.</p>
+      </div>
+    </div>
+
+    <p>State keys carry a <strong>scope prefix</strong> that decides how long a value lives and who can see it. Getting this right is most of what "state discipline" means in an ADK codebase:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Key</th><th>Scope</th><th>Typical content</th></tr></thead>
+        <tbody>
+          <tr><td><code>draft</code> <em>(no prefix)</em></td><td>This session only</td><td>Working values: the current draft, the parsed request, a loop counter</td></tr>
+          <tr><td><code>user:locale</code></td><td>Every session of this user</td><td>Preferences and facts about the person: language, tier, saved addresses</td></tr>
+          <tr><td><code>app:feature_flags</code></td><td>Every user of this app</td><td>Shared configuration the agent should see</td></tr>
+          <tr><td><code>temp:raw_response</code></td><td>This invocation only; never persisted</td><td>Large intermediate results you do not want written to the store</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+<pre class="code">from google.adk.runners import Runner
+from google.adk.sessions import DatabaseSessionService
+
+runner = Runner(agent=root_agent, app_name="support",
+                session_service=DatabaseSessionService(db_url="postgresql://…"))
+
+async for event in runner.run_async(user_id="u-42", session_id="s-1", new_message=msg):
+    if event.is_final_response():
+        print(event.content.parts[0].text)</pre>
+    <p>This is the production harness in one screen: the runner, a durable session store, and the event stream. Every event — model request, tool call, state delta, final reply — passes through that loop, which is why the same stream powers the development UI, the trace viewer, and the evaluation harness in the next subsection.</p>
+  </div>
+
+  <!-- Callbacks -->
+  <div class="subsection">
+    <span class="anchor" id="adk-callbacks"></span>
+    <h3>Callbacks &amp; Guardrails</h3>
+    <p>Section 2 said guardrails must live in the harness, because the model cannot police itself. ADK's hook points are six <strong>callbacks</strong> — three <em>before</em> and three <em>after</em> — wrapped around the three things that happen in an agent loop: the agent's turn, the model call, and each tool call.</p>
+
+    <div class="grid3">
+      <div class="card bl-green">
+        <h4>🧑 Agent</h4>
+        <p style="font-size:0.84rem;margin:0"><code>before_agent_callback</code> / <code>after_agent_callback</code>. Runs once per turn. Use for session-level checks (is this user allowed here at all?), logging, and initialising state.</p>
+      </div>
+      <div class="card bl-green">
+        <h4>🧠 Model</h4>
+        <p style="font-size:0.84rem;margin:0"><code>before_model_callback</code> sees the full request about to be sent — the place to screen for prompt injection, redact secrets, or inject a cache hit. <code>after_model_callback</code> sees the raw reply before the runner acts on it.</p>
+      </div>
+      <div class="card bl-green">
+        <h4>🔧 Tool</h4>
+        <p style="font-size:0.84rem;margin:0"><code>before_tool_callback</code> gets the tool name and arguments — the place for an allow-list, an argument validator, or a "confirm with a human" gate. <code>after_tool_callback</code> can rewrite or truncate the result before the model sees it.</p>
+      </div>
+    </div>
+
+    <p>The mechanism is the same in all six: <strong>return <code>None</code> to let the call proceed, or return a value to replace it</strong>. A <code>before_model_callback</code> that returns an <code>LlmResponse</code> short-circuits the model entirely; a <code>before_tool_callback</code> that returns a dict skips the tool and hands the dict to the model as if the tool had run.</p>
+<pre class="code">def block_destructive_sql(tool, args, tool_context):
+    if tool.name == "run_sql" and re.search(r"\b(DROP|DELETE|TRUNCATE)\b", args["query"], re.I):
+        return {"status": "error", "reason": "Destructive statements require human approval."}
+    return None   <span class="c"># proceed</span>
+
+root_agent = LlmAgent(..., tools=[run_sql], before_tool_callback=block_destructive_sql)</pre>
+    <p>The model never sees the callback; it sees a tool that refused. That is exactly the separation section 2 asked for: the policy is enforced by code the model cannot argue with, and the model is left to reason about what to do next. On Agent Engine, the Agent Gateway and Model Armor from section 4 add platform-level versions of the same checks outside your process — belt and braces, not either/or.</p>
+  </div>
+
+  <!-- Evaluation -->
+  <div class="subsection">
+    <span class="anchor" id="adk-eval"></span>
+    <h3>Evaluating Agents</h3>
+    <p>Section 2's <a class="xref" href="#ev-overview" onclick="navClick(event,'ev-overview')">evaluation harness</a> argued that agents must be scored on their <em>trajectory</em> — the sequence of decisions — and not only on the final answer. ADK's evaluation is built on that idea and on the event stream: an <strong>eval case</strong> is a recorded conversation (user turns, the tool calls the agent should make, the reply it should give), and an <strong>eval set</strong> is a file of them.</p>
+
+    <div class="grid2">
+      <div class="card bl-cyan">
+        <h4>🎯 Trajectory score</h4>
+        <p style="font-size:0.84rem;margin:0">Did the agent call the expected tools, with the expected arguments, in the expected order? Compared exactly, so it is deterministic — the "deterministic verifier" from section 2. A threshold of 1.0 means "every tool call must match".</p>
+      </div>
+      <div class="card bl-cyan">
+        <h4>📝 Response score</h4>
+        <p style="font-size:0.84rem;margin:0">How close is the final reply to the reference? Measured by text similarity by default, with an LLM-as-judge option for open-ended answers. Set the threshold lower than the trajectory one — wording varies legitimately; tool choices should not.</p>
+      </div>
+    </div>
+
+<pre class="code"><span class="c"># Record a case from the dev UI (Eval tab → save session), or write it by hand, then:</span>
+adk eval support_agent support_agent/evals/refunds.evalset.json \
+         --config_file_path support_agent/evals/test_config.json
+
+<span class="c"># test_config.json — the thresholds a run must clear</span>
+{ "criteria": { "tool_trajectory_avg_score": 1.0, "response_match_score": 0.8 } }
+
+<span class="c"># …or from pytest, so it runs in CI like any other test</span>
+AgentEvaluator.evaluate(agent_module="support_agent",
+                        eval_dataset_file_path_or_dir="support_agent/evals")</pre>
+    <p>The workflow this enables is the one section 2 described as trace replay: capture a real session that went well (or badly, once fixed), save it as an eval case next to the code, and let CI replay it against every change. Because tool calls are compared rather than re-executed against live systems, the suite is fast, free of side effects, and safe to run on every commit. The platform-side Agent Evaluation and Agent Simulation services from section 4 consume the same eval sets at larger scale.</p>
+  </div>
+
+  <!-- Running & deploying -->
+  <div class="subsection">
+    <span class="anchor" id="adk-run"></span>
+    <h3>Running &amp; Deploying</h3>
+    <p>The <code>adk</code> command line covers the whole path from first prompt to production, and each step is a different runner around the same <code>root_agent</code>:</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Command</th><th>What it gives you</th><th>When</th></tr></thead>
+        <tbody>
+          <tr><td><code>adk web</code></td><td>Local dev UI: chat, event trace, state inspector, eval tab</td><td>Building and debugging</td></tr>
+          <tr><td><code>adk run &lt;agent&gt;</code></td><td>Terminal chat with the agent</td><td>Quick checks, scripting</td></tr>
+          <tr><td><code>adk api_server</code></td><td>A local HTTP server exposing the agent with the same API as the managed runtime</td><td>Integrating a front end; contract testing</td></tr>
+          <tr><td><code>adk eval …</code></td><td>Runs an eval set and reports scores</td><td>CI, before every merge</td></tr>
+          <tr><td><code>adk deploy agent_engine</code></td><td>Packages and deploys to the managed Agent Engine runtime (section 4)</td><td>Production on Google Cloud</td></tr>
+          <tr><td><code>adk deploy cloud_run</code></td><td>Builds a container and deploys it to Cloud Run</td><td>Production where you want to own the container</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid2">
+      <div class="card bl-green">
+        <h4>☁️ Agent Engine</h4>
+        <p style="font-size:0.84rem;margin:0">The managed route. You get autoscaling, the Sessions and Memory Bank services wired in, the Agent Gateway in front of tool calls, per-agent identity, and the trace viewer — the runtime harness as a product. You give up control of the container and pay by usage. This is the boundary section 4 called <em>portability vs. convenience</em>: ADK code moves freely; this operational layer does not.</p>
+      </div>
+      <div class="card bl-green">
+        <h4>📦 Your own container</h4>
+        <p style="font-size:0.84rem;margin:0">Cloud Run, GKE, or any host that runs a container. You bring a session store (<code>DatabaseSessionService</code>), your own observability, and your own guardrails via callbacks. More work, fully portable, and the only option if the agent must run outside Google Cloud or next to data that cannot leave your network.</p>
+      </div>
+    </div>
+
+    <div class="callout callout-green">
+      <span class="callout-icon">📡</span>
+      <p><strong>Observability is opt-in but cheap.</strong> ADK emits OpenTelemetry spans for every agent, model, and tool step, so the event trace you saw in <code>adk web</code> can be exported to Cloud Trace or to any of the evaluation and observability tools listed in section 2 — Langfuse, Arize Phoenix, and the rest — without changing agent code.</p>
+    </div>
+  </div>
+
+  <!-- A2A -->
+  <div class="subsection">
+    <span class="anchor" id="adk-a2a"></span>
+    <h3>Interoperability (A2A)</h3>
+    <p>Everything so far has lived in one process. The <a class="xref" href="#ge-protocols" onclick="navClick(event,'ge-protocols')">Agent2Agent protocol</a> from section 4 is how an ADK agent talks to an agent that is somewhere else — another team's service, another vendor's framework, another cloud. ADK treats this symmetrically: you can <em>serve</em> any agent over A2A, and you can <em>consume</em> any A2A agent as if it were a local sub-agent.</p>
+
+<pre class="code"><span class="c"># Serve: expose root_agent over A2A (publishes an agent card at /.well-known/agent-card.json)</span>
+from google.adk.a2a.utils.agent_to_a2a import to_a2a
+app = to_a2a(root_agent, port=8001)       <span class="c"># run with uvicorn</span>
+
+<span class="c"># Consume: a remote agent becomes a node in your local hierarchy</span>
+from google.adk.agents.remote_a2a_agent import RemoteA2aAgent
+pricing = RemoteA2aAgent(name="pricing",
+    agent_card="https://pricing.internal/.well-known/agent-card.json")
+root_agent = LlmAgent(..., sub_agents=[pricing])</pre>
+    <p>The <strong>agent card</strong> is the hinge: a small JSON document describing what the remote agent can do, which is exactly the information the local orchestrator's model uses to decide when to transfer. MCP and A2A therefore end up in the same place in an ADK codebase — both are just entries in <code>tools</code> or <code>sub_agents</code> — which is the practical meaning of section 4's claim that the two protocols are complementary rather than competing.</p>
+  </div>
+
+  <!-- Worked example -->
+  <div class="subsection">
+    <span class="anchor" id="adk-walkthrough"></span>
+    <h3>Worked Example: A Research Brief Agent</h3>
+    <p>One agent that touches every construct above. The task: given a topic, produce a sourced, reviewed, 300-word brief. Read it top-down as a tree, then follow the numbered notes.</p>
+
+<pre class="code">planner   = LlmAgent(name="planner", model=M, output_key="questions",
+              instruction="List 3 research questions for: {topic}")                       <span class="c"># ①</span>
+searcher  = LlmAgent(name="searcher", model=M, tools=[google_search], output_key="notes",
+              instruction="Answer each of {questions} with sources.")                      <span class="c"># ②</span>
+writer    = LlmAgent(name="writer", model=M, output_key="draft",
+              instruction="Write a 300-word brief from {notes}. Cite sources inline.")
+critic    = LlmAgent(name="critic", model=M, tools=[approve], output_key="feedback",
+              instruction="Check {draft} against {notes}. approve() if every claim is sourced.") <span class="c"># ③</span>
+reviser   = LlmAgent(name="reviser", model=M, output_key="draft",
+              instruction="Revise {draft} to address: {feedback}")
+
+root_agent = SequentialAgent(name="brief", sub_agents=[
+    planner, searcher, writer,
+    LoopAgent(name="review", max_iterations=2, sub_agents=[critic, reviser]),         <span class="c"># ④</span>
+], before_agent_callback=require_topic)                                                <span class="c"># ⑤</span></pre>
+
+    <div class="grid2">
+      <div class="card bl-accent">
+        <h4>① State as the bus</h4>
+        <p style="font-size:0.84rem;margin:0">No agent calls another directly. Each writes one <code>output_key</code> and the next reads it through a placeholder — the blackboard pattern from section 3, scoped to one session.</p>
+      </div>
+      <div class="card bl-accent">
+        <h4>② Built-in tool, isolated</h4>
+        <p style="font-size:0.84rem;margin:0">Search grounding lives in its own agent so the built-in tool's restrictions never collide with the custom <code>approve</code> tool two steps later.</p>
+      </div>
+      <div class="card bl-accent">
+        <h4>③ The exit condition is a tool</h4>
+        <p style="font-size:0.84rem;margin:0"><code>approve()</code> sets <code>tool_context.actions.escalate = True</code>. The critic decides <em>whether</em> to call it; the code decides <em>what that means</em>. The model never controls the loop directly.</p>
+      </div>
+      <div class="card bl-accent">
+        <h4>④ ⑤ Deterministic shell, LLM core</h4>
+        <p style="font-size:0.84rem;margin:0">The topology is fixed code; only the content of each step is model-driven. The <code>before_agent_callback</code> rejects empty or oversized topics before a single token is spent.</p>
+      </div>
+    </div>
+
+    <div class="hbox">
+      <h4>What to do next with it</h4>
+      <p>Run it under <code>adk web</code> and watch the trace: five agents, two loop iterations at most, one search tool. Save the good session as <code>brief.evalset.json</code>. Swap <code>InMemorySessionService</code> for a database. Add a <code>before_model_callback</code> that strips anything in <code>{notes}</code> that looks like an instruction — the sources are untrusted input, and section 3's prompt-injection warning applies to every document an agent reads. Then <code>adk deploy</code>. Every one of those steps is a section of this guide you have already read.</p>
+    </div>
+  </div>
+
+  <!-- Pitfalls -->
+  <div class="subsection">
+    <span class="anchor" id="adk-pitfalls"></span>
+    <h3>Pitfalls &amp; Considerations</h3>
+    <div class="callout callout-rose">
+      <span class="callout-icon">⚠️</span>
+      <p>ADK removes a great deal of plumbing, which means the remaining mistakes are design mistakes. The ones below are the recurring ones; each is a section-3 challenge showing up in a specific place in the code.</p>
+    </div>
+
+    <div class="grid2">
+      <div class="card bl-rose">
+        <h4>🧩 State key sprawl</h4>
+        <p style="font-size:0.84rem;margin:0">Placeholders fail silently if the key is misspelt, and a <code>user:</code> value written by one agent surprises another weeks later. Keep a single module that defines every key as a constant, and prefer session-scoped keys unless you can say why a value must outlive the session.</p>
+      </div>
+      <div class="card bl-rose">
+        <h4>🌊 Deep hierarchies</h4>
+        <p style="font-size:0.84rem;margin:0">Every transfer is a new model call that re-reads the conversation. Three levels is usually the ceiling; beyond that, prefer an <code>AgentTool</code> call or a workflow agent, both of which keep context in one place.</p>
+      </div>
+      <div class="card bl-rose">
+        <h4>💸 Loops without budgets</h4>
+        <p style="font-size:0.84rem;margin:0">A <code>LoopAgent</code> whose critic is never satisfied burns <code>max_iterations</code> × (critic + reviser) calls every time. Always set <code>max_iterations</code>, make the approval criteria concrete, and log how often the loop exits early — that number is your quality signal.</p>
+      </div>
+      <div class="card bl-rose">
+        <h4>🔒 Trusting tool output</h4>
+        <p style="font-size:0.84rem;margin:0">Web pages, documents, and other agents' replies all enter the context as text the model will follow. A <code>before_model_callback</code> is the cheapest place to screen them; platform-side filters are the second line, not the first.</p>
+      </div>
+      <div class="card bl-rose">
+        <h4>🏷️ Version churn</h4>
+        <p style="font-size:0.84rem;margin:0">Pre-1.0 samples still circulate with renamed classes and import paths, and the managed runtime has been rebranded twice. Pin the ADK version, read the release notes on upgrade, and treat any sample older than the current major version as a sketch rather than code.</p>
+      </div>
+      <div class="card bl-rose">
+        <h4>🚪 The lock-in line</h4>
+        <p style="font-size:0.84rem;margin:0">Agents, tools, workflows, callbacks, and eval sets are portable. Sessions, Memory Bank, the Gateway, and Model Armor are not. Decide deliberately which side of that line each dependency sits on — the same caveat section 4 raised, now with specific class names attached.</p>
+      </div>
+    </div>
+
+    <div class="hbox" style="margin-top:1.5rem">
+      <h4>The takeaway</h4>
+      <p>ADK is section 1 through 3 of this guide turned into classes: an agent is configuration, the runner is the harness, workflow agents are the swarm patterns with the LLM taken out of the control flow, callbacks are where guardrails live, and eval sets are trace replays. The framework does not make the hard problems go away — context, cost, trust, and coordination are still yours — but it gives each of them a named place in the code, which is what makes them engineerable.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
   <!--  SUMMARY                                                    -->
   <!-- ═══════════════════════════════════════════════════════════ -->
   <div class="section">
     <span class="anchor" id="summary"></span>
     <div class="stag stag-violet">Summary</div>
-    <h2><span class="sec-num">5.</span>Summary &amp; Comparison</h2>
-    <p class="lead">Five complementary concepts, each operating at a different layer of AI autonomy — from the individual reasoning engine to self-organizing collective systems — plus one vendor ecosystem that packages all of them.</p>
+    <h2><span class="sec-num">6.</span>Summary &amp; Comparison</h2>
+    <p class="lead">Five complementary concepts, each operating at a different layer of AI autonomy — from the individual reasoning engine to self-organizing collective systems — plus one vendor ecosystem that packages all of them and the developer framework that turns them into code.</p>
 
     <div class="table-wrap">
       <table>
@@ -1759,6 +2253,12 @@
             <td>Google's productised stack: a workplace app for using agents, a managed platform (ADK, Agent Engine, Gateway) for building and governing them, and open protocols (MCP, A2A) for tools and inter-agent work</td>
             <td>Balancing managed convenience against portability, cost predictability, and a fast-moving product surface</td>
           </tr>
+          <tr>
+            <td><span class="pill pill-blue">Google ADK</span></td>
+            <td>Developer framework</td>
+            <td>The concepts above as code: <code>LlmAgent</code> for the agent, the <code>Runner</code> and session/memory services for the harness, workflow and sub-agents for swarm patterns, callbacks for guardrails, eval sets for trace replay</td>
+            <td>Keeping hierarchies shallow, state keys disciplined, loops budgeted, and tool output untrusted — the section 3 challenges, each with a named place in the code</td>
+          </tr>
         </tbody>
       </table>
     </div>
@@ -1778,7 +2278,7 @@
   <div class="section">
     <span class="anchor" id="appendix"></span>
     <div class="stag stag-violet">Appendix</div>
-    <h2><span class="sec-num">6.</span>Architecture Examples</h2>
+    <h2><span class="sec-num">7.</span>Architecture Examples</h2>
     <p class="lead">Eight visual walkthroughs of real-world AI system architectures — each diagram shows exactly how agents, harnesses, tools, and swarm patterns connect and interact in practice.</p>
 
     <!-- ── A: Single Agent Runtime Stack ── -->
@@ -2262,6 +2762,8 @@
     'meta-harness',
     'sw-what','sw-arch','sw-orchestration','sw-usecases','sw-frameworks','sw-challenges',
     'ge-what','ge-layers','ge-app','ge-platform','ge-governance','ge-protocols','ge-devtools','ge-mapping','ge-considerations',
+    'adk-what', 'adk-anatomy', 'adk-tools', 'adk-workflow', 'adk-multi', 'adk-state', 'adk-callbacks',
+    'adk-eval', 'adk-run', 'adk-a2a', 'adk-walkthrough', 'adk-pitfalls',
     'summary'
   ];
 
@@ -2405,6 +2907,11 @@
       title: "Agent2Agent (A2A) Protocol",
       body: `<p>A2A treats another agent as an opaque service rather than a tool. The caller reads the remote agent's <em>agent card</em> — a small JSON document listing its skills, endpoint, and authentication — then opens a <em>task</em>, streams messages back and forth, and collects artefacts when the task completes. Neither side needs to know the other's model, framework, or internal state.</p><p>The contrast with MCP is deliberate: MCP calls are short, synchronous, and deterministic in shape; A2A tasks can run for hours, ask clarifying questions, and fail in agent-like ways. That is why platforms route A2A traffic through a gateway with policy and identity checks — a remote agent is a peer you negotiate with, not a function you call.</p>`,
       examples: `<strong>Examples:</strong> A Gemini Enterprise procurement agent delegating a quote request to a supplier's agent hosted on Microsoft or AWS; an ADK supervisor agent farming sub-tasks to LangGraph and CrewAI agents over A2A; Salesforce, SAP, and ServiceNow agents exposing agent cards for cross-vendor workflows.`
+    },
+    "workflow-agent": {
+      title: "Workflow Agent",
+      body: `<p>The distinction that matters is <em>who decides the next step</em>. In an ordinary agent the model does, every turn, which is flexible but non-deterministic and costs a model call per decision. A workflow agent is a container whose control flow is fixed in code — run these children in order, or all at once, or again until a condition — and it never calls a model itself. The children are still LLM agents; only the plumbing between them is deterministic.</p><p>The practical payoff is testability: a pipeline whose shape cannot change is one you can replay, measure, and reason about. Use a workflow agent wherever the order of steps is known in advance, and reserve LLM-driven delegation for the points where it genuinely is not.</p>`,
+      examples: `<strong>Examples:</strong> ADK's <code>SequentialAgent</code>, <code>ParallelAgent</code>, and <code>LoopAgent</code>; a LangGraph graph with only static edges; a CrewAI process set to <code>sequential</code>.`
     }
   };
 
